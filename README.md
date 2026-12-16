@@ -34,7 +34,7 @@ them. Everything else is an extra: `python -m pip install -e .[EXTRA]` with `EXT
 A missing extra raises an `ImportError` that names it. `python -m semsynth report ...` therefore needs
 `.[providers]` plus the extras of the models and metrics it runs.
 
-Dataset metadata is a [linked-codebook](https://bennokr.github.io/linked-codebook/) profile (see `sphinx/schema.md`). linked-codebook needs Python 3.11 or newer and is not on PyPI yet, so the dependency points to its published wheel. That also means SemSynth itself cannot be published to PyPI until linked-codebook is.
+Dataset metadata is a [linked-codebook](https://bennokr.github.io/linked-codebook/) profile (see `sphinx/schema.md`). SemSynth installs linked-codebook from PyPI. Both packages require Python 3.11 or newer.
 
 ## 🔎 Quick start
 

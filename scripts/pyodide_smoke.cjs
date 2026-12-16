@@ -3,8 +3,6 @@
 const fs = require('fs');
 const path = require('path');
 
-const LINKED_CODEBOOK_WHEEL = 'https://bennokr.github.io/linked-codebook/linked_codebook-0.11.0-py3-none-any.whl';
-
 (async () => {
   const { loadPyodide } = require(process.env.PYODIDE_DIR || 'pyodide');
   const wheel = process.argv[2];
@@ -13,7 +11,6 @@ const LINKED_CODEBOOK_WHEEL = 'https://bennokr.github.io/linked-codebook/linked_
   await py.loadPackage(['micropip', 'numpy', 'pandas', 'scipy', 'scikit-learn', 'statsmodels', 'pyarrow', 'polars', 'jinja2', 'pyyaml']);
   py.FS.writeFile(`/${path.basename(wheel)}`, fs.readFileSync(wheel));
   py.globals.set('SEMSYNTH_WHEEL', `emfs:/${path.basename(wheel)}`);
-  py.globals.set('LINKED_CODEBOOK_WHEEL', LINKED_CODEBOOK_WHEEL);
   const started = Date.now();
   const source = fs.readFileSync(path.join(__dirname, 'pyodide_smoke.py'), 'utf8');
   const result = await py.runPythonAsync(source);

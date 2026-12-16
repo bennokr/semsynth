@@ -29,7 +29,7 @@ sys.path.insert(0, "/home/pyodide")
 
 async def install() -> None:
     await micropip.install(SEMSYNTH_WHEEL, deps=False)  # noqa: F821 - set by pyodide_smoke.cjs
-    await micropip.install(LINKED_CODEBOOK_WHEEL)  # noqa: F821
+    await micropip.install("linked-codebook==0.11.0")
     await micropip.install(["makeprov", "tabulate", "markdown", "DataSynthesizer==0.1.13", "metasyn==3.0.0", "sdmetrics"])
 
 
